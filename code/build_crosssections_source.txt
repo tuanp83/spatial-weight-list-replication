@@ -1,0 +1,11 @@
+How data/crosssections.npz was built from the R package spData (python, rdata):
+
+import numpy as np,rdata,warnings,time,json,os; warnings.filterwarnings('ignore'); from splib import *
+L=lambda f:rdata.read_rda(f'data/spData/data/{f}.rda'); C=['knn4','knn6','knn8','knn10','inv1','inv2']; S={}
+d=L('columbus'); c=d['columbus']; S['Columbus crime']=(np.asarray(d['coords'],float),c['CRIME'],{'Income':c['INC'],'House value':c['HOVAL']})
+d=L('nc.sids')['nc.sids']; f=lambda a,b:np.sqrt(1000*a/b)+np.sqrt(1000*(a+1)/b); S['NC infant deaths']=(d[['x','y']].values.astype(float),f(d['SID74'],d['BIR74']),{'Non-white births':f(d['NWBIR74'],d['BIR74'])})
+d=L('baltimore')['baltimore']; S['Baltimore houses']=(d[['X','Y']].values.astype(float),np.log(d['PRICE']),{k:d[v] for k,v in {'Rooms':'NROOM','Baths':'NBATH','Patio':'PATIO','Fireplace':'FIREPL','Air conditioning':'AC','Garage':'GAR','Age':'AGE','Lot size':'LOTSZ','Floor area':'SQFT'}.items()})
+d=L('nydata')['nydata']; S['New York leukemia']=(d[['X','Y']].values.astype(float),d['Z'],{'TCE exposure':d['PEXPOSURE'],'Aged over 65':d['PCTAGE65P'],'Own home':d['PCTOWNHOME']})
+q=L('boston'); d=q['boston.c']; u=np.asarray(q['boston.utm'],float); b={k:np.asarray(d[k],float) if k!='CHAS' else (np.asarray(d[k]).astype(str)=='1').astype(float) for k in ['CRIM','ZN','INDUS','CHAS','NOX','RM','AGE','DIS','RAD','TAX','PTRATIO','B','LSTAT']}
+S['Boston houses']=(u,np.log(d['CMEDV']),{'Crime':b['CRIM'],'Large lots':b['ZN'],'Industry':b['INDUS'],'Charles River':b['CHAS'],'NOx squared':b['NOX']**2,'Rooms squared':b['RM']**2,'Age':b['AGE'],'log Distance':np.log(b['DIS']),'log Highway access':np.log(b['RAD']),'Tax':b['TAX'],'Pupil-teacher':b['PTRATIO'],'B index':b['B'],'log Low status':np.log(b['LSTAT'])})
+e=L('elect80')['elect80']; g=e.data; xy=np.asarray(e.coords,float); xy=np.c_[xy[:,0]*np.cos(np.deg2rad(xy[:,1].mean())),xy[:,1]]; S['US county turnout']=(xy,np.log(np.asarray(g['pc_turnout'],float)),{'log College':np.log(np.asarray(g['pc_college'],float)),'log Homeownership':np.log(np.asarray(g['pc_homeownership'],float)),'log Income':np.log(np.asarray(g['pc_income'],float))})

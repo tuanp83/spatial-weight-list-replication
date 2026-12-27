@@ -1,0 +1,10 @@
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+joblib>=1.4
+matplotlib>=3.9
+shapely>=2.0
+rdata>=0.11     # only for build_cigarettes.py
+pyreadr>=0.5     # only for build_cigarettes.py
+PyMuPDF>=1.23   # only for verify_sources.py
+openpyxl>=3.1   # only for verify_sources.py
