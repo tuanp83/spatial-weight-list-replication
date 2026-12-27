@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs every computation of the paper and its supplement in one process on one core, then draws the figures.
 # Outputs go to results/. A quick test with 2% of the replications: FRAC=0.02 sh run_all.sh
-# (scripts that do not read FRAC run at full size). Total time on one core: about 15 hours.
+# (scripts that do not read FRAC run at full size). Total time on one core: roughly 10 hours (estimated from recorded run times).
 set -e
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 cd "$(dirname "$0")/code"; R=../results; mkdir -p $R

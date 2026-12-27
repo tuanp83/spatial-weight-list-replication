@@ -8,7 +8,7 @@ This repository contains the code and the input data for every table, figure and
 
 - Python 3.9 or later; `pip install -r requirements.txt`.
 - Everything runs in a single process on one core: set `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` (done in `run_all.sh`). All random numbers are seeded, so the results are reproduced exactly.
-- `sh run_all.sh` runs all computations in order (about 15 hours on one core) and then draws the figures. Each line of `run_all.sh` can also be run alone from `code/`, e.g. `python table4_vietnam.py > ../results/table4.txt` (about 10 minutes).
+- `sh run_all.sh` runs all computations in order and then draws the figures. From recorded run times, the whole sequence takes roughly 10 hours on one core, of which the wrong-list grid for Table 3 takes about 3 to 4 hours; most other scripts take from a few minutes to about an hour. Each line of `run_all.sh` can also be run alone from `code/`, e.g. `python table4_vietnam.py > ../results/table4.txt`.
 - Quick test with 2% of the replications: `FRAC=0.02 sh run_all.sh`.
 
 ## The method
